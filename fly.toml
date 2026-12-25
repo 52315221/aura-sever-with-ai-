@@ -1,0 +1,30 @@
+# Fly.io deployment config template (verify free allowance / pricing before deploying)
+app = "aura-server-v2"
+primary_region = "nrt"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "3000"
+  TRUST_PROXY = "true"
+  DATABASE_SSL = "auto"
+  AUTO_MIGRATE = "true"
+  ENFORCE_CLIENT_VERSION = "true"
+  ALLOW_LEGACY_UNSAFE_RESET = "false"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[http_service.checks]]
+  grace_period = "15s"
+  interval = "30s"
+  method = "GET"
+  timeout = "5s"
+  path = "/api/health"

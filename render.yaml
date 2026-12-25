@@ -1,0 +1,30 @@
+# Render 무료(Free) 배포 설정 — 유료 기능/디스크 없음
+# 영구 데이터는 무료 외부 PostgreSQL(Neon 또는 Supabase)을 DATABASE_URL 로 연결하세요.
+# 자세한 순서: docs/DEPLOYMENT_FREE.md
+services:
+  - type: web
+    name: aura-server-v2
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build:server
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: DATABASE_URL
+        sync: false # Render 대시보드 > Environment 에서 무료 Neon/Supabase 연결 문자열 입력
+      - key: DATABASE_SSL
+        value: auto
+      - key: AUTO_MIGRATE
+        value: "true"
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false # 예: https://your-game-frontend.pages.dev
+      - key: ENFORCE_CLIENT_VERSION
+        value: "true"
+      - key: ALLOW_LEGACY_UNSAFE_RESET
+        value: "false"

@@ -1,0 +1,6 @@
+{
+  "name": "aura-server-v2",
+  "description": "Node.js + PostgreSQL + WebSocket authoritative backend server compatible with sol's rng:whale / aura-server v1.x clients.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

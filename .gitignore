@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+dist-server/
+backups/
+data.json
+data.json.*
+*.bak
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
